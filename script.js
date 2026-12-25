@@ -6,7 +6,7 @@
   Never publish donor phone numbers, full UPI transaction IDs, bank details or unredacted receipts.
 */
 
-const fundraiser = {
+// Paste the deployed Google Apps Script /exec URL here after completing drive-sync/README.md.\nconst PAYMENT_FEED_URL = "";\n\nconst fundraiser = {
   puppyName: "Daisy",
   targetAmount: 30000,       // Fundraising goal in INR
   amountRaised: 0,           // Update from your verified UPI transaction history
@@ -73,7 +73,7 @@ function renderFundraiser() {
     setText("balance-remaining", inr(fundraiser.amountRaised - spent));
   }
 
-  const expenseRows = document.getElementById("expense-rows");
+  const donationFeed = document.getElementById("donation-feed");\n  if (donationFeed && fundraiser.donations) {\n    donationFeed.innerHTML = fundraiser.donations.length ? fundraiser.donations.slice().reverse().map(d => `<div class="donation-feed-row"><span>${escapeHTML(d.date || "Verified contribution")} · ${escapeHTML(d.donor || "Anonymous")}</span><strong>${inr(d.amount)}</strong></div>`).join("") : `<p class="muted">Verified contributions will appear here after payment review.</p>`;\n  }\n\n  const expenseRows = document.getElementById("expense-rows");
   if (fundraiser.expenses.length) {
     expenseRows.innerHTML = fundraiser.expenses.map(expense => `
       <tr>
