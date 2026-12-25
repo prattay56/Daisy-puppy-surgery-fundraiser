@@ -5,9 +5,9 @@ const fundraiser = {
   totalSpent: 0,
   upiIds: ["7019920800@ptyes", "8768244559@ybl"],
   lastUpdated: "25 Dec 2026",
-  intro: "Daisy is a brave stray puppy girl from Wakad, Pune. She survived a horrific accident where a vehicle ran over her, and now she needs urgent surgery and treatment to save her life.",
+  intro: "Daisy is a brave 7-month-old stray puppy girl from Wakad, Pune. She survived a horrific accident where a vehicle ran over her, and now she needs urgent surgery and treatment to save her life.",
   story: "The accident caused severe injuries to her leg and lower body. She has a hematoma and herniation and is currently unable to urinate — her urinary bladder is at risk of rupturing. Despite everything, Daisy is fighting: she is stable and doing better, but she can't make it through this final step without our help. We are raising funds for her surgery and treatment. Please contribute and give Daisy a chance at a pain-free life — no amount is too small, and even a share can help her reach the care she needs.",
-  treatmentNote: "Surgery goal: ₹30,000. Clinic details, procedure breakdown and paid bills will be added when confirmed.",
+  treatmentNote: "Surgery goal: ₹30,000. Daisy is under care at PET AID Small Animal Clinic, Pune. Procedure breakdown and paid bills will be added when confirmed.",
   donations: [
     { donor: "Bipasha Hrangkhawl", amount: 500, date: "24 Dec 2026, 10:49 PM" },
     { donor: "Zeva Debbarma", amount: 200, date: "24 Dec 2026, 11:30 PM" },

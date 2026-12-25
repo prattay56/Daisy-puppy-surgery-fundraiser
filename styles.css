@@ -62,6 +62,9 @@ h2{font-size:1.02rem;margin-bottom:8px}
 .timeline-date{font-size:.72rem;color:var(--muted);font-weight:700}
 .timeline-item h3{font-size:.9rem}
 .timeline-item p{font-size:.84rem;line-height:1.4;color:#4a3a2c}
+.photos-card{flex:0 0 auto}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.photo-grid img{width:100%;height:118px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
 .contrib-head{display:flex;justify-content:space-between;align-items:center}
 .badge{background:var(--green);color:#fff;font-weight:800;font-size:.8rem;border-radius:99px;padding:2px 11px}
 .donation-feed{flex:1 1 auto;min-height:0;overflow-y:auto;margin:4px -4px 8px;padding:0 4px}
@@ -108,6 +111,7 @@ footer{flex:0 0 auto;text-align:center;font-size:.8rem;color:var(--muted);paddin
   .finance-grid span{font-size:.62rem}
   .finance-grid strong{font-size:.9rem;overflow-wrap:anywhere}
   .updates,.finance-card .small{display:block}
+  .photo-grid img{height:104px}
   .donation-feed{max-height:420px;overflow:auto}
   .donation-feed table{font-size:.76rem}
   .donation-feed th{font-size:.6rem}
