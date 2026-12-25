@@ -174,3 +174,13 @@ render();
 renderUpdates();
 loadPaymentsFromSheet();
 loadUpdatesFromSheet();
+
+async function loadVisitCount() {
+  try {
+    const r = await fetch("https://countapi.mileshilliard.com/api/v1/hit/prattay56-daisy-fundraiser-visits");
+    const data = await r.json();
+    const el = byId("visit-count");
+    if (el && data.value) el.textContent = "👀 " + Number(data.value).toLocaleString("en-IN") + " visits";
+  } catch { /* counter is optional */ }
+}
+loadVisitCount();
