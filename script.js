@@ -7,18 +7,18 @@
 */
 
 const fundraiser = {
-  puppyName: "this puppy",
-  targetAmount: 50000,       // Fundraising goal in INR
+  puppyName: "Daisy",
+  targetAmount: 30000,       // Fundraising goal in INR
   amountRaised: 0,           // Update from your verified UPI transaction history
   totalSpent: 0,             // Sum of actual expenses paid
-  supporterNote: "Thank you",
-  urgencyNote: "Every day matters",
-  upiId: "your-upi-id@bank",
-  upiHolder: "Your Name",
-  intro: "Every contribution, no matter the size, helps towards treatment, recovery and a safer tomorrow.",
-  story: "Add the puppy's story here. Explain what happened, the diagnosis, why surgery is needed and what the veterinarian has advised. Keep the details factual and compassionate.",
-  treatmentNote: "Add the veterinary clinic name, recommended procedure and estimated treatment date here.",
-  lastUpdated: "Not yet updated",
+  supporterNote: "Your support matters",
+  urgencyNote: "Urgent care needed",
+  upiId: "7019920800@ptyes",
+  upiHolder: "Verify recipient name in your UPI app",
+  intro: "Daisy is a brave stray girl who was hit by a vehicle in Wakad, Pune. She needs urgent veterinary treatment and surgery. Every contribution and every share can help.",
+  story: "Daisy is a brave stray girl who survived an accident in which a vehicle ran over her, causing severe injuries to her leg and lower body. The fundraiser appeal reports a hematoma and herniation. At the time of the appeal, Daisy was unable to urinate and her urinary bladder was at risk of rupturing. She was described as stable and doing better, but in need of urgent surgery and continued treatment. The appeal asks for help towards a surgery cost of ₹30,000. Please share this page even if you are unable to donate.",
+  treatmentNote: "The fundraiser post lists the surgery cost as ₹30,000. The veterinary clinic name, detailed procedure and final bill have not been provided yet; these can be added when available.",
+  lastUpdated: "Fundraiser details from appeal post; financial records pending",
   expenses: [
     // Example: { date: "25 Dec 2026", item: "Veterinary consultation", details: "Initial examination", amount: 800, proof: "assets/proofs/consultation.jpg" }
   ],
