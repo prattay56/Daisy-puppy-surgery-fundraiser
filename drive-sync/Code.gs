@@ -84,12 +84,12 @@ function scanPaymentFolder() {
  * Public feed: only approved rows and safe fields. UTR, OCR text, filenames and
  * Drive IDs are never returned. Approve only after independently confirming settlement.
  */
-function doGet() {
+function doGet(e) {
   const props = PropertiesService.getScriptProperties();
   const id = props.getProperty("LEDGER_SPREADSHEET_ID");
-  if (!id) return json_({ error: "Ledger not initialized" });
+  if (!id) return output_({ error: "Ledger not initialized" }, e);
   const sheet = SpreadsheetApp.openById(id).getSheetByName(TAB_NAME);
-  if (!sheet || sheet.getLastRow() < 2) return json_({ amountRaised: 0, donations: [], updatedAt: new Date().toISOString() });
+  if (!sheet || sheet.getLastRow() < 2) return output_({ amountRaised: 0, donations: [], updatedAt: new Date().toISOString() }, e);
   const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, HEADERS.length).getValues();
   const donations = rows.filter(r => String(r[8]).trim().toUpperCase() === "APPROVED" && Number(r[4]) > 0)
     .map(r => ({
@@ -104,7 +104,7 @@ function doGet() {
   });
 }
 
-function json_(value) {
+function output_(value, e) {\n  const callback = e && e.parameter && e.parameter.callback;\n  if (callback && /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(callback)) {\n    return ContentService.createTextOutput(callback + "(" + JSON.stringify(value) + ");")\n      .setMimeType(ContentService.MimeType.JAVASCRIPT);\n  }\n  return json_(value);\n}\n\nfunction json_(value) {
   return ContentService.createTextOutput(JSON.stringify(value))
     .setMimeType(ContentService.MimeType.JSON);
 }
