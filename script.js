@@ -10,6 +10,9 @@ const fundraiser = {
   intro: "Daisy is a brave 7-month-old stray puppy girl from Wakad, Pune. She survived a horrific accident where a vehicle ran over her, and now she needs urgent surgery and treatment to save her life.",
   story: "The accident caused severe injuries to her leg and lower body. She has a hematoma and herniation and is currently unable to urinate — her urinary bladder is at risk of rupturing. Despite everything, Daisy is fighting: she is stable and doing better, but she can't make it through this final step without our help. We are raising funds for her surgery and treatment. Please contribute and give Daisy a chance at a pain-free life — no amount is too small, and even a share can help her reach the care she needs.",
   treatmentNote: "Surgery goal: ₹30,000. Daisy is under care at PET AID Small Animal Clinic, Pune. Procedure breakdown and paid bills will be added when confirmed.",
+  updates: [
+    { date: "25 Dec 2026, 11:29 PM", status: "Stable", text: "The doctor has drained Daisy's urine, which has reduced the risk of her bladder rupturing. She is stable now. Surgery to reposition her organs is planned for Monday (28 Dec). We'll keep you posted. 🙏🐾" }
+  ],
   donations: [
     { donor: "B*****a Hrangkhawl", amount: 500, date: "24 Dec 2026, 10:49 PM" },
     { donor: "Z**a Debbarma", amount: 200, date: "24 Dec 2026, 11:30 PM" },
@@ -129,5 +132,45 @@ async function loadPaymentsFromSheet() {
   }
 }
 
+let liveUpdates = fundraiser.updates;
+function renderUpdates() {
+  const box = byId("live-updates");
+  const badge = byId("status-badge");
+  if (!liveUpdates.length) return;
+  const latest = liveUpdates[liveUpdates.length - 1];
+  if (badge) {
+    const s = String(latest.status || "Update");
+    badge.className = "status-badge " + s.toLowerCase().replace(/[^a-z]/g, "");
+    badge.innerHTML = '<span class="pulse"></span>' + safe(s);
+  }
+  if (box) {
+    box.innerHTML = liveUpdates.slice().reverse().map(u =>
+      '<div class="live-item ' + safe(String(u.status || "").toLowerCase()) + '"><div class="live-date">' +
+      safe(u.date || "") + " · " + safe(u.status || "") + "</div><p>" + safe(u.text || "") + "</p></div>"
+    ).join("");
+  }
+}
+async function loadUpdatesFromSheet() {
+  try {
+    const url = "https://docs.google.com/spreadsheets/d/" + fundraiser.paymentsSheetId +
+      "/gviz/tq?tqx=out:json&sheet=Updates&headers=1&_=" + Date.now();
+    const response = await fetch(url);
+    if (!response.ok) return;
+    const text = await response.text();
+    const json = JSON.parse(text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1));
+    const rows = (json.table.rows || []).map(row => {
+      const cells = row.c || [];
+      return {
+        date: cells[0] ? String(cells[0].f || cells[0].v || "") : "",
+        status: cells[1] ? String(cells[1].v || "").trim() : "",
+        text: cells[2] ? String(cells[2].v || "").trim() : ""
+      };
+    }).filter(item => item.text);
+    if (rows.length) { liveUpdates = rows; renderUpdates(); }
+  } catch { /* Keep fallback update. */ }
+}
+
 render();
+renderUpdates();
 loadPaymentsFromSheet();
+loadUpdatesFromSheet();

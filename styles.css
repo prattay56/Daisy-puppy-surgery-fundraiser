@@ -119,3 +119,19 @@ footer{flex:0 0 auto;text-align:center;font-size:.8rem;color:var(--muted);paddin
   .donation-feed td:first-child{max-width:130px;overflow-wrap:anywhere}
   footer{display:block;padding:10px 14px 18px;font-size:.75rem}
 }
+
+.live-card{flex:0 1 auto;min-height:0}
+.live-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.live-head h2{margin:0}
+.status-badge{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:.8rem;border-radius:99px;padding:4px 12px;background:#fff3e2;color:#b45a12}
+.status-badge .pulse{width:8px;height:8px;border-radius:50%;background:currentColor;animation:pulse 1.6s infinite}
+.status-badge.stable{background:#e2f4e4;color:#1e7a2e}
+.status-badge.critical{background:#fde3e0;color:#c0271a}
+.status-badge.recovering{background:#e0f2f1;color:#0f766e}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,147,60,.45)}70%{box-shadow:0 0 0 7px rgba(46,147,60,0)}100%{box-shadow:0 0 0 0 rgba(46,147,60,0)}}
+.live-updates{overflow-y:auto;min-height:0;max-height:170px}
+.live-item{border-left:3px solid var(--green);padding:2px 0 8px 10px;margin-bottom:4px}
+.live-item.critical{border-left-color:#d63a2a}
+.live-date{font-size:.72rem;color:var(--muted);font-weight:700}
+.live-item p{font-size:.86rem;line-height:1.45;color:#4a3a2c}
+@media (max-width:640px){.live-updates{max-height:none}}
