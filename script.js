@@ -5,8 +5,8 @@ const fundraiser = {
   totalSpent: 0,
   upiIds: ["7019920800@ptyes", "8768244559@ybl"],
   lastUpdated: "25 Dec 2026",
-  intro: "Daisy is a two-year-old stray girl from Wakad, Pune. She was hit by a vehicle and needs urgent veterinary treatment and surgery. Your contribution or share can help give her a chance to recover.",
-  story: "Daisy was run over by a vehicle and suffered serious injuries to her leg and lower body. The fundraiser appeal describes a hematoma and herniation, and says she was having difficulty urinating, putting her urinary bladder at risk. At the time of the appeal she was stable, but needed urgent surgery and continued care. The stated surgery target is ₹30,000. We will add treatment updates and actual bills here as they become available.",
+  intro: "Daisy is a brave stray puppy girl from Wakad, Pune. She survived a horrific accident where a vehicle ran over her, and now she needs urgent surgery and treatment to save her life.",
+  story: "The accident caused severe injuries to her leg and lower body. She has a hematoma and herniation and is currently unable to urinate — her urinary bladder is at risk of rupturing. Despite everything, Daisy is fighting: she is stable and doing better, but she can't make it through this final step without our help. We are raising funds for her surgery and treatment. Please contribute and give Daisy a chance at a pain-free life — no amount is too small, and even a share can help her reach the care she needs.",
   treatmentNote: "Surgery goal: ₹30,000. Clinic details, procedure breakdown and paid bills will be added when confirmed.",
   donations: [
     { donor: "Bipasha Hrangkhawl", amount: 500, date: "24 Dec 2026, 10:49 PM" },
