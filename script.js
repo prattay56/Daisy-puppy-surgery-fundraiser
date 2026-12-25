@@ -1,10 +1,12 @@
-/* Daisy fundraiser content — add new verified payments to donations below. */
+/* Daisy fundraiser content — payments are fetched live from the "Daisy Fundraiser Payments" Google Sheet.
+   The donations list below is only a fallback if the sheet cannot be reached. */
 const fundraiser = {
   puppyName: "Daisy",
   targetAmount: 30000,
   totalSpent: 0,
   upiIds: ["7019920800@ptyes", "8768244559@ybl"],
   lastUpdated: "25 Dec 2026",
+  paymentsSheetId: "1Md6_q0-pShLJZPcJfCJWqQ-k1vgielmzNGlKpO8Fmf8",
   intro: "Daisy is a brave 7-month-old stray puppy girl from Wakad, Pune. She survived a horrific accident where a vehicle ran over her, and now she needs urgent surgery and treatment to save her life.",
   story: "The accident caused severe injuries to her leg and lower body. She has a hematoma and herniation and is currently unable to urinate — her urinary bladder is at risk of rupturing. Despite everything, Daisy is fighting: she is stable and doing better, but she can't make it through this final step without our help. We are raising funds for her surgery and treatment. Please contribute and give Daisy a chance at a pain-free life — no amount is too small, and even a share can help her reach the care she needs.",
   treatmentNote: "Surgery goal: ₹30,000. Daisy is under care at PET AID Small Animal Clinic, Pune. Procedure breakdown and paid bills will be added when confirmed.",
@@ -30,13 +32,14 @@ const fundraiser = {
   ]
 };
 
-const amountRaised = fundraiser.donations.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+let donations = fundraiser.donations;
 const inr = value => new Intl.NumberFormat("en-IN", {style:"currency",currency:"INR",maximumFractionDigits:0}).format(Number(value)||0);
 const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const byId = id => document.getElementById(id);
 
 function render() {
-  const count = fundraiser.donations.length;
+  const amountRaised = donations.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+  const count = donations.length;
   const percent = fundraiser.targetAmount ? Math.min(100, amountRaised / fundraiser.targetAmount * 100) : 0;
   const set = (id, value) => { const el = byId(id); if (el) el.textContent = value; };
 
@@ -63,7 +66,7 @@ function render() {
 
   const feed = byId("donation-feed");
   if (feed) {
-    const rows = fundraiser.donations.slice().reverse().map(d =>
+    const rows = donations.slice().reverse().map(d =>
       "<tr><td>" + safe(d.donor || "Anonymous") + "</td><td>" + safe(d.date || "") +
       "</td><td class='amount-cell'>" + inr(d.amount) + "</td></tr>"
     ).join("");
@@ -100,4 +103,30 @@ document.querySelectorAll(".copy-upi-2").forEach(button =>
   button.addEventListener("click", () => copyText(button.dataset.upi || fundraiser.upiIds[1]))
 );
 
+async function loadPaymentsFromSheet() {
+  try {
+    const url = "https://docs.google.com/spreadsheets/d/" + fundraiser.paymentsSheetId +
+      "/gviz/tq?tqx=out:json&sheet=Payments&headers=1&_=" + Date.now();
+    const response = await fetch(url);
+    if (!response.ok) return;
+    const text = await response.text();
+    const json = JSON.parse(text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1));
+    const rows = (json.table.rows || []).map(row => {
+      const cells = row.c || [];
+      return {
+        donor: cells[0] ? String(cells[0].v || "").trim() : "",
+        amount: cells[1] ? Number(cells[1].v) || 0 : 0,
+        date: cells[2] ? String(cells[2].f || cells[2].v || "") : ""
+      };
+    }).filter(item => item.donor && item.amount > 0);
+    if (rows.length) {
+      donations = rows;
+      render();
+    }
+  } catch {
+    /* Keep the fallback list already on screen. */
+  }
+}
+
 render();
+loadPaymentsFromSheet();
