@@ -9,6 +9,10 @@ const fundraiser = {
   story: "Daisy was run over by a vehicle and suffered serious injuries to her leg and lower body. The fundraiser appeal describes a hematoma and herniation, and says she was having difficulty urinating, putting her urinary bladder at risk. At the time of the appeal she was stable, but needed urgent surgery and continued care. The stated surgery target is ₹30,000. We will add treatment updates and actual bills here as they become available.",
   treatmentNote: "Surgery goal: ₹30,000. Clinic details, procedure breakdown and paid bills will be added when confirmed.",
   donations: [
+    { donor: "Bipasha Hrangkhawl", amount: 500, date: "24 Dec 2026, 10:49 PM" },
+    { donor: "Zeva Debbarma", amount: 200, date: "24 Dec 2026, 11:30 PM" },
+    { donor: "Pratik Routray", amount: 5000, date: "24 Dec 2026, 11:31 PM" },
+    { donor: "Nadeem Ali Abbas Khan", amount: 3000, date: "24 Dec 2026, 11:39 PM" },
     { donor: "Suyash Sushil Kukreja", amount: 100, date: "24 Dec 2026, 11:43 PM" },
     { donor: "Debarshi Ghosh", amount: 500, date: "24 Dec 2026, 11:49 PM" },
     { donor: "Nayan Barari", amount: 1001, date: "24 Dec 2026, 11:55 PM" },
@@ -19,7 +23,9 @@ const fundraiser = {
     { donor: "Shyamtanu Chaudhuri", amount: 2000, date: "25 Dec 2026, 9:54 AM" },
     { donor: "Meghna Ramanand Sharma", amount: 1000, date: "25 Dec 2026, 10:36 AM" },
     { donor: "Aman Das", amount: 2000, date: "25 Dec 2026, 11:41 AM" },
-    { donor: "Saptarshi Ghosh", amount: 500, date: "25 Dec 2026, 11:59 AM" }
+    { donor: "Saptarshi Ghosh", amount: 500, date: "25 Dec 2026, 11:59 AM" },
+    { donor: "Osheen Mukesh Rawat", amount: 1280, date: "25 Dec 2026, 12:47 PM" },
+    { donor: "Bhavya Jain", amount: 1000, date: "25 Dec 2026, 1:40 PM" }
   ]
 };
 
