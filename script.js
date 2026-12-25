@@ -25,7 +25,8 @@ const fundraiser = {
     { donor: "Aman Das", amount: 2000, date: "25 Dec 2026, 11:41 AM" },
     { donor: "Saptarshi Ghosh", amount: 500, date: "25 Dec 2026, 11:59 AM" },
     { donor: "Osheen Mukesh Rawat", amount: 1280, date: "25 Dec 2026, 12:47 PM" },
-    { donor: "Bhavya Jain", amount: 1000, date: "25 Dec 2026, 1:40 PM" }
+    { donor: "Bhavya Jain", amount: 1000, date: "25 Dec 2026, 1:40 PM" },
+    { donor: "Deepak Sunil Zope", amount: 1000, date: "25 Dec 2026, 2:57 PM" }
   ]
 };
 
