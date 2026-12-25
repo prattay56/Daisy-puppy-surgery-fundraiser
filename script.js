@@ -11,30 +11,31 @@ const fundraiser = {
   story: "The accident caused severe injuries to her leg and lower body. She has a hematoma and herniation and is currently unable to urinate — her urinary bladder is at risk of rupturing. Despite everything, Daisy is fighting: she is stable and doing better, but she can't make it through this final step without our help. We are raising funds for her surgery and treatment. Please contribute and give Daisy a chance at a pain-free life — no amount is too small, and even a share can help her reach the care she needs.",
   treatmentNote: "Surgery goal: ₹30,000. Daisy is under care at PET AID Small Animal Clinic, Pune. Procedure breakdown and paid bills will be added when confirmed.",
   donations: [
-    { donor: "Bipasha Hrangkhawl", amount: 500, date: "24 Dec 2026, 10:49 PM" },
-    { donor: "Zeva Debbarma", amount: 200, date: "24 Dec 2026, 11:30 PM" },
-    { donor: "Pratik Routray", amount: 5000, date: "24 Dec 2026, 11:31 PM" },
-    { donor: "Nadeem Ali Abbas Khan", amount: 3000, date: "24 Dec 2026, 11:39 PM" },
-    { donor: "Suyash Sushil Kukreja", amount: 100, date: "24 Dec 2026, 11:43 PM" },
-    { donor: "Debarshi Ghosh", amount: 500, date: "24 Dec 2026, 11:49 PM" },
-    { donor: "Nayan Barari", amount: 1001, date: "24 Dec 2026, 11:55 PM" },
-    { donor: "Nadeem Ali Abbas Khan", amount: 2000, date: "25 Dec 2026, 12:03 AM" },
-    { donor: "Logos Bernard Rego", amount: 500, date: "25 Dec 2026, 12:32 AM" },
-    { donor: "Vrinda Krishnan Kuniyil", amount: 1000, date: "25 Dec 2026, 3:01 AM" },
-    { donor: "Tamajyoti Dhar", amount: 1000, date: "25 Dec 2026, 8:32 AM" },
-    { donor: "Shyamtanu Chaudhuri", amount: 2000, date: "25 Dec 2026, 9:54 AM" },
-    { donor: "Meghna Ramanand Sharma", amount: 1000, date: "25 Dec 2026, 10:36 AM" },
-    { donor: "Aman Das", amount: 2000, date: "25 Dec 2026, 11:41 AM" },
-    { donor: "Saptarshi Ghosh", amount: 500, date: "25 Dec 2026, 11:59 AM" },
-    { donor: "Osheen Mukesh Rawat", amount: 1280, date: "25 Dec 2026, 12:47 PM" },
-    { donor: "Bhavya Jain", amount: 1000, date: "25 Dec 2026, 1:40 PM" },
-    { donor: "Deepak Sunil Zope", amount: 1000, date: "25 Dec 2026, 2:57 PM" }
+    { donor: "B*****a Hrangkhawl", amount: 500, date: "24 Dec 2026, 10:49 PM" },
+    { donor: "Z**a Debbarma", amount: 200, date: "24 Dec 2026, 11:30 PM" },
+    { donor: "P****k Routray", amount: 5000, date: "24 Dec 2026, 11:31 PM" },
+    { donor: "N****m A*i A***s Khan", amount: 3000, date: "24 Dec 2026, 11:39 PM" },
+    { donor: "S****h S****l Kukreja", amount: 100, date: "24 Dec 2026, 11:43 PM" },
+    { donor: "D******i Ghosh", amount: 500, date: "24 Dec 2026, 11:49 PM" },
+    { donor: "N***n Barari", amount: 1001, date: "24 Dec 2026, 11:55 PM" },
+    { donor: "N****m A*i A***s Khan", amount: 2000, date: "25 Dec 2026, 12:03 AM" },
+    { donor: "L***s B*****d Rego", amount: 500, date: "25 Dec 2026, 12:32 AM" },
+    { donor: "V****a K******n Kuniyil", amount: 1000, date: "25 Dec 2026, 3:01 AM" },
+    { donor: "T*******i Dhar", amount: 1000, date: "25 Dec 2026, 8:32 AM" },
+    { donor: "S*******u Chaudhuri", amount: 2000, date: "25 Dec 2026, 9:54 AM" },
+    { donor: "M****a R******d Sharma", amount: 1000, date: "25 Dec 2026, 10:36 AM" },
+    { donor: "A**n Das", amount: 2000, date: "25 Dec 2026, 11:41 AM" },
+    { donor: "S*******i Ghosh", amount: 500, date: "25 Dec 2026, 11:59 AM" },
+    { donor: "O****n M****h Rawat", amount: 1280, date: "25 Dec 2026, 12:47 PM" },
+    { donor: "B****a Jain", amount: 1000, date: "25 Dec 2026, 1:40 PM" },
+    { donor: "D****k S***l Zope", amount: 1000, date: "25 Dec 2026, 2:57 PM" }
   ]
 };
 
 let donations = fundraiser.donations;
 const inr = value => new Intl.NumberFormat("en-IN", {style:"currency",currency:"INR",maximumFractionDigits:0}).format(Number(value)||0);
 const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const maskName = name => { const parts = String(name || "Anonymous").trim().split(/\s+/); if (parts.length < 2) return parts[0] || "Anonymous"; return parts.map((p, i) => i === parts.length - 1 || p.includes("*") ? p : (p.length > 2 ? p[0] + "*".repeat(p.length - 2) + p[p.length - 1] : p[0] + "*")).join(" "); };
 const byId = id => document.getElementById(id);
 
 function render() {
@@ -67,7 +68,7 @@ function render() {
   const feed = byId("donation-feed");
   if (feed) {
     const rows = donations.slice().reverse().map(d =>
-      "<tr><td>" + safe(d.donor || "Anonymous") + "</td><td>" + safe(d.date || "") +
+      "<tr><td>" + safe(maskName(d.donor || "Anonymous")) + "</td><td>" + safe(d.date || "") +
       "</td><td class='amount-cell'>" + inr(d.amount) + "</td></tr>"
     ).join("");
     feed.innerHTML = "<table><thead><tr><th>Contributor</th><th>Date</th><th class='amount-cell'>Amount</th></tr></thead><tbody>" +
