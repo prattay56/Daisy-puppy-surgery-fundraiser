@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="Help fund a puppy's surgery and recovery. See the treatment goal, verified expenses and updates.">
+  <title>Help Save a Life | Puppy Surgery Fundraiser</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Fundraiser home">
+      <span class="brand-mark">♥</span>
+      <span>HELP SAVE A LIFE</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#story">The story</a>
+      <a href="#transparency">Transparency</a>
+      <a href="#updates">Updates</a>
+      <a class="nav-donate" href="#donate">Donate</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">A LITTLE HELP. A BIG SECOND CHANCE.</p>
+        <h1>Help <span id="puppy-name-heading">this puppy</span> get the surgery and care they need.</h1>
+        <p class="hero-intro" id="hero-intro">Every contribution, no matter the size, helps towards treatment, recovery and a safer tomorrow.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#donate">Help with the surgery <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#transparency">See the funds and bills</a>
+        </div>
+        <div class="trust-note"><span class="check">✓</span> Personal UPI collection · Receipts and updates shared here</div>
+      </div>
+      <div class="hero-photo-wrap">
+        <img id="puppy-photo" class="hero-photo" src="assets/puppy-photo.jpg" alt="Photograph of the puppy receiving help">
+        <div class="photo-caption"><span class="caption-dot"></span> One small life worth fighting for</div>
+      </div>
+    </section>
+
+    <section class="fund-card section-wrap" aria-labelledby="fund-title">
+      <div class="fund-main">
+        <div>
+          <p class="eyebrow">FUNDRAISING PROGRESS</p>
+          <h2 id="fund-title">Every rupee brings us closer.</h2>
+        </div>
+        <div class="raised-amount" id="raised-amount">₹0</div>
+        <p class="muted"><span id="progress-percent">0%</span> of <strong id="target-amount">₹0</strong> target raised</p>
+        <div class="progress-track" role="progressbar" aria-label="Fundraising progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-labels"><span>Raised so far</span><span id="remaining-amount">₹0 to go</span></div>
+      </div>
+      <div class="fund-side">
+        <div class="stat"><span class="stat-icon">♡</span><strong id="supporter-count">Thank you</strong><span>for standing with this puppy</span></div>
+        <div class="fund-divider"></div>
+        <div class="stat"><span class="stat-icon">✚</span><strong id="deadline-label">Every day matters</strong><span>Help us arrange treatment as soon as possible</span></div>
+      </div>
+    </section>
+
+    <section class="story-section section-wrap" id="story">
+      <div class="section-heading">
+        <p class="eyebrow">THE STORY</p>
+        <h2>A chance to heal, with your help.</h2>
+      </div>
+      <div class="story-grid">
+        <div class="story-image"><img id="story-photo" src="assets/puppy-photo.jpg" alt="The puppy"></div>
+        <div class="story-text">
+          <p id="story-text">Add the puppy's story here. Explain what happened, the diagnosis, why surgery is needed and what the veterinarian has advised. Keep the details factual and compassionate.</p>
+          <div class="vet-note"><span class="note-icon">✚</span><div><strong>Treatment information</strong><p id="treatment-note">Add the veterinary clinic name, recommended procedure and estimated treatment date here.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="donate-section" id="donate">
+      <div class="section-wrap donate-grid">
+        <div class="donate-copy">
+          <p class="eyebrow">HOW TO HELP</p>
+          <h2>Your kindness can help make recovery possible.</h2>
+          <p>Scan the QR code using any UPI app, or copy the UPI ID below. Please verify the recipient name shown in your payment app before sending.</p>
+          <div class="upi-details">
+            <span class="field-label">UPI ID</span>
+            <div class="upi-row"><strong id="upi-id">your-upi-id@bank</strong><button class="copy-button" id="copy-upi" type="button">Copy</button></div>
+            <span class="field-label">Account holder</span>
+            <strong id="upi-holder">Your Name</strong>
+          </div>
+          <p class="small-print">Payments are collected in a personal UPI account, not through a registered charity or payment gateway. Please make sure the recipient details match before paying.</p>
+        </div>
+        <div class="qr-card">
+          <div class="qr-frame"><img id="upi-qr" src="assets/upi-qr.png" alt="UPI payment QR code"></div>
+          <h3>Scan to contribute</h3>
+          <p>Use your preferred UPI app</p>
+          <span class="qr-hint">If the QR image is missing, use the UPI ID on the left.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="transparency-section section-wrap" id="transparency">
+      <div class="section-heading">
+        <p class="eyebrow">OPEN BOOK. CLEAR PURPOSE.</p>
+        <h2>Where the money goes.</h2>
+        <p class="section-subtitle">We will update this section as contributions arrive and expenses are paid. Receipts are shared with personal and banking details hidden.</p>
+      </div>
+      <div class="finance-grid">
+        <article class="finance-card"><span class="finance-label">Total received</span><strong id="total-received">₹0</strong><span class="finance-foot">Verified contributions</span></article>
+        <article class="finance-card"><span class="finance-label">Total spent</span><strong id="total-spent">₹0</strong><span class="finance-foot">Treatment and related costs</span></article>
+        <article class="finance-card balance-card"><span class="finance-label">Balance remaining</span><strong id="balance-remaining">₹0</strong><span class="finance-foot">Funds not yet spent</span></article>
+      </div>
+      <div class="expense-wrap">
+        <div class="expense-heading"><h3>Expense breakdown</h3><span class="muted">Updated <span id="last-updated">when updated</span></span></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Date</th><th>Expense</th><th>Details</th><th class="amount-cell">Amount</th><th>Proof</th></tr></thead>
+            <tbody id="expense-rows"><tr><td colspan="5" class="empty-state">Expense details will appear here once added.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="proof-heading"><h3>Receipts and medical proof</h3><p class="muted">Documents are shared for transparency. Sensitive personal information should be redacted.</p></div>
+      <div class="proof-grid" id="proof-grid"><div class="proof-placeholder">Add estimates, invoices and receipts in the <code>assets/proofs</code> folder, then list them in <code>script.js</code>.</div></div>
+    </section>
+
+    <section class="updates-section" id="updates">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <p class="eyebrow">THE JOURNEY</p>
+          <h2>Updates from the road to recovery.</h2>
+        </div>
+        <div class="timeline" id="updates-list"><article class="timeline-item"><span class="timeline-dot"></span><div><span class="timeline-date">Update coming soon</span><h3>We will keep you posted.</h3><p>New treatment and recovery updates will be added here.</p></div></article></div>
+      </div>
+    </section>
+
+    <section class="closing section-wrap">
+      <div class="closing-heart">♥</div>
+      <h2>Thank you for caring.</h2>
+      <p>Your support, prayers and shares mean a lot. Even if you cannot donate, sharing this page may help it reach someone who can.</p>
+      <a class="button button-primary" href="#donate">Contribute towards treatment</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-wrap footer-inner"><span>Made with care for one little life.</span><span id="footer-year"></span></div>
+    <p class="disclaimer">This is a personal fundraising appeal. Contributions are voluntary. All amounts and expenses should be updated against actual payment records and bills.</p>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

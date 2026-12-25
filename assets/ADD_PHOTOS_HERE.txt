@@ -1,0 +1,1 @@
+Replace puppy-photo.jpg with the puppy's photo and upi-qr.png with your exact working UPI QR image.
