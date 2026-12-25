@@ -1,77 +1,95 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fdf6ec">
-<meta name="description" content="Help Daisy, a 2-year-old stray dog in Wakad, Pune, get urgent surgery. See contributions received and how to donate via UPI.">
-<title>Help Daisy Heal | Surgery Fundraiser</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Help Daisy, a stray dog from Wakad, Pune, recover after a serious road accident. Read her story, contribute via UPI and see the payment history.">
+  <title>Help Daisy Heal</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="brand"><span class="paw">🐾</span> Help Daisy Heal</div>
-  <div class="updated">Updated <span id="last-updated">25 Dec 2026</span></div>
-</header>
+  <main class="app-shell">
+    <header class="header">
+      <a class="brand" href="#" aria-label="Help Daisy Heal home"><span class="brand-paw">♥</span><span>DAISY <em>·</em> HELP HER HEAL</span></a>
+      <span class="location">WAKAD, PUNE</span>
+    </header>
 
-<main class="board">
-  <!-- Left: story + donate -->
-  <section class="card story-card">
-    <p class="eyebrow">URGENT · WAKAD, PUNE</p>
-    <h1>Help <span id="puppy-name-heading">Daisy</span> get her surgery 🐶</h1>
-    <p id="hero-intro" class="intro"></p>
-    <p id="story-text" class="story"></p>
-    <div class="vet-note">✚ <span id="treatment-note"></span></div>
-
-    <div class="donate-box">
-      <h2>Contribute via UPI</h2>
-      <p class="small">Use either UPI ID. Please verify the recipient name in your payment app before paying.</p>
-      <div class="upi-row"><strong id="upi-id">7019920800@ptyes</strong><button id="copy-upi" type="button">Copy</button></div>
-      <div class="upi-row"><strong>8768244559@ybl</strong><button class="copy-upi-2" data-upi="8768244559@ybl" type="button">Copy</button></div>
-      <p class="small">Account holder: <strong id="upi-holder">Aman Das</strong> · Personal UPI collection, not a registered charity.</p>
-    </div>
-  </section>
-
-  <!-- Middle: progress + transparency -->
-  <section class="middle">
-    <div class="card progress-card">
-      <p class="eyebrow">FUNDRAISING PROGRESS</p>
-      <div class="raised"><span id="raised-amount">₹11,601</span></div>
-      <p class="muted"><strong id="progress-percent">39%</strong> of <strong id="target-amount">₹30,000</strong> target · <span id="remaining-amount">₹18,399 to go</span></p>
-      <div class="progress-track" id="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="39">
-        <div class="progress-fill" id="progress-fill" style="width:39%"></div>
+    <section class="overview" aria-label="Fundraising summary">
+      <div class="overview-copy">
+        <p class="eyebrow">A SECOND CHANCE FOR DAISY</p>
+        <h1>Small help.<br><span>One precious life.</span></h1>
+        <p class="intro">Daisy survived a road accident. Help us get her the treatment and surgery she needs.</p>
       </div>
-      <div class="stats">
-        <div class="stat"><strong id="supporter-count">11 contributions</strong><span>thank you all ❤️</span></div>
-        <div class="stat"><strong id="deadline-label">Urgent care needed</strong><span>every share helps</span></div>
+      <div class="fund-summary">
+        <div class="raised-line"><strong id="raised-amount">₹11,601</strong><span>of ₹30,000 goal</span></div>
+        <div class="progress-track" role="progressbar" aria-label="Fundraising progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="39" id="progress-bar"><span id="progress-fill" style="width:38.67%"></span></div>
+        <div class="summary-bottom"><span id="progress-percent">39% raised</span><span id="remaining-amount">₹18,399 to go</span></div>
+        <div class="summary-stats">
+          <div><b id="contrib-count">11</b><span>contributions</span></div>
+          <div><b id="total-spent">₹0</b><span>spent so far</span></div>
+          <div><b id="balance-remaining">₹11,601</b><span>funds remaining</span></div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="card finance-card">
-      <h2>Where the money goes</h2>
-      <div class="finance-grid">
-        <div><span>Total received</span><strong id="total-received">₹11,601</strong></div>
-        <div><span>Total spent</span><strong id="total-spent">₹0</strong></div>
-        <div><span>Balance</span><strong id="balance-remaining">₹11,601</strong></div>
+    <nav class="tabs" aria-label="Fundraiser sections" role="tablist">
+      <button class="tab active" id="tab-story" type="button" role="tab" aria-selected="true" aria-controls="panel-story" data-panel="story">Her story</button>
+      <button class="tab" id="tab-pledge" type="button" role="tab" aria-selected="false" aria-controls="panel-pledge" data-panel="pledge">Make a pledge</button>
+      <button class="tab" id="tab-history" type="button" role="tab" aria-selected="false" aria-controls="panel-history" data-panel="history">Payment history <span class="tab-count" id="history-count">11</span></button>
+    </nav>
+
+    <section class="panel active" id="panel-story" role="tabpanel" aria-labelledby="tab-story">
+      <div class="story-layout">
+        <div class="story-mark" aria-hidden="true"><span>♥</span><b>Daisy</b><small>Brave girl. Big heart.</small></div>
+        <div class="story-copy">
+          <p class="eyebrow">WHAT HAPPENED</p>
+          <h2>Despite everything, Daisy is fighting.</h2>
+          <p>Daisy is a stray girl who was run over by a vehicle in Wakad, Pune. The accident caused serious injuries to her leg and lower body.</p>
+          <p>The fundraiser appeal reported a hematoma and herniation. At the time of that appeal, Daisy was unable to urinate and her urinary bladder was at risk of rupturing. She was described as stable and doing better, but still needed urgent surgery and continued treatment.</p>
+          <div class="story-callout"><strong>₹30,000</strong><span>estimated surgery cost stated in the fundraiser appeal</span></div>
+          <p class="quiet-note">We’ll add fresh medical updates and bills here as they become available.</p>
+        </div>
       </div>
-      <p class="small muted">Expenses, bills and receipts will be listed here as treatment progresses. Personal/banking details are hidden.</p>
-      <div id="updates-list" class="updates"></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Right: contributions -->
-  <section class="card contributions-card">
-    <div class="contrib-head">
-      <h2>Contributions received</h2>
-      <span class="badge" id="contrib-count">11</span>
-    </div>
-    <div id="donation-feed" class="donation-feed"></div>
-    <p class="small muted">Updated as payments are verified. Thank you to every contributor 🙏</p>
-  </section>
-</main>
+    <section class="panel" id="panel-pledge" role="tabpanel" aria-labelledby="tab-pledge" hidden>
+      <div class="pledge-layout">
+        <div>
+          <p class="eyebrow">EVERY CONTRIBUTION COUNTS</p>
+          <h2>Help Daisy take her next step.</h2>
+          <p class="panel-intro">Contribute using either UPI ID below. Please confirm the recipient name in your payment app before sending.</p>
+          <div class="upi-card"><div><span>UPI OPTION 01</span><strong>7019920800@ptyes</strong></div><button type="button" class="copy-button" data-copy="7019920800@ptyes">Copy ID</button></div>
+          <div class="upi-card"><div><span>UPI OPTION 02</span><strong>8768244559@ybl</strong></div><button type="button" class="copy-button" data-copy="8768244559@ybl">Copy ID</button></div>
+          <p class="quiet-note">This is a personal UPI fundraiser, not a registered charity. No amount is too small. Sharing this page helps too.</p>
+        </div>
+        <aside class="pledge-aside">
+          <span class="heart-large">♡</span>
+          <h3>Thank you for standing with Daisy.</h3>
+          <p>Every rupee goes towards her veterinary care and recovery. Verified contributions are listed in the payment history.</p>
+          <button class="text-tab" type="button" data-go="history">See payment history →</button>
+        </aside>
+      </div>
+    </section>
 
-<footer>🐾 Even if you can’t donate, sharing this page helps Daisy. <span id="footer-year"></span></footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="script.js"></script>
+    <section class="panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+      <div class="history-head">
+        <div><p class="eyebrow">OPEN BOOK FUNDRAISER</p><h2>Every contribution, accounted for.</h2><p class="panel-intro">Payments recorded from the transaction details provided.</p></div>
+        <div class="history-total"><strong id="history-total">₹11,601</strong><span id="history-subtitle">11 contributions</span></div>
+      </div>
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead><tr><th>Contributor</th><th>Date &amp; time</th><th>Amount</th></tr></thead>
+          <tbody id="donation-rows"></tbody>
+          <tfoot><tr><td colspan="2">TOTAL RECEIVED</td><td id="donation-total">₹11,601</td></tr></tfoot>
+        </table>
+      </div>
+      <p class="quiet-note history-note">Donor names are shown as supplied. Payment references and personal banking details are not published. Expenses will be listed when bills are available.</p>
+    </section>
+
+    <footer class="footer"><span>Made with care for Daisy <b>♥</b></span><span>Last updated <time id="last-updated">25 Dec 2026</time></span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
 </body>
 </html>
