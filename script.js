@@ -9,7 +9,7 @@ const fundraiser = {
   puppyName: "Daisy",
   targetAmount: 30000,       // Fundraising goal in INR
   totalSpent: 0,             // Sum of actual expenses paid
-  supporterNote: "11 contributions so far",
+  supporterNote: "11 contributions",
   urgencyNote: "Urgent care needed",
   upiId: "7019920800@ptyes",
   upiHolder: "Aman Das",
@@ -94,6 +94,8 @@ function renderFundraiser() {
   const fill = document.getElementById("progress-fill");
   if (fill) fill.style.width = `${percent}%`;
 
+  setText("contrib-count", String(fundraiser.donations.length));
+
   // Contributions received: who paid, how much, and when (newest first).
   const donationFeed = document.getElementById("donation-feed");
   if (donationFeed) {
@@ -159,17 +161,18 @@ function renderFundraiser() {
   }
 }
 
-const copyButton = document.getElementById("copy-upi");
-if (copyButton) {
-  copyButton.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(fundraiser.upiId);
-      showToast("UPI ID copied");
-    } catch {
-      showToast("Please copy the UPI ID manually");
-    }
-  });
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("UPI ID copied");
+  } catch {
+    showToast("Please copy the UPI ID manually");
+  }
 }
+const copyButton = document.getElementById("copy-upi");
+if (copyButton) copyButton.addEventListener("click", () => copyText(fundraiser.upiId));
+document.querySelectorAll(".copy-upi-2").forEach(btn =>
+  btn.addEventListener("click", () => copyText(btn.dataset.upi)));
 
 function showToast(message) {
   const toast = document.getElementById("toast");
