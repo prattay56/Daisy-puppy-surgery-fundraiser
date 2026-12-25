@@ -1,10 +1,13 @@
-/* Daisy fundraiser content. Add new verified payments to donations below. */
+/* Daisy fundraiser content — add new verified payments to donations below. */
 const fundraiser = {
   puppyName: "Daisy",
   targetAmount: 30000,
   totalSpent: 0,
   upiIds: ["7019920800@ptyes", "8768244559@ybl"],
   lastUpdated: "25 Dec 2026",
+  intro: "Daisy is a two-year-old stray girl from Wakad, Pune. She was hit by a vehicle and needs urgent veterinary treatment and surgery. Your contribution or share can help give her a chance to recover.",
+  story: "Daisy was run over by a vehicle and suffered serious injuries to her leg and lower body. The fundraiser appeal describes a hematoma and herniation, and says she was having difficulty urinating, putting her urinary bladder at risk. At the time of the appeal she was stable, but needed urgent surgery and continued care. The stated surgery target is ₹30,000. We will add treatment updates and actual bills here as they become available.",
+  treatmentNote: "Surgery goal: ₹30,000. Clinic details, procedure breakdown and paid bills will be added when confirmed.",
   donations: [
     { donor: "Suyash Sushil Kukreja", amount: 100, date: "24 Dec 2026, 11:43 PM" },
     { donor: "Debarshi Ghosh", amount: 500, date: "24 Dec 2026, 11:49 PM" },
@@ -19,49 +22,75 @@ const fundraiser = {
     { donor: "Saptarshi Ghosh", amount: 500, date: "25 Dec 2026, 11:59 AM" }
   ]
 };
+
 const amountRaised = fundraiser.donations.reduce((sum, item) => sum + Number(item.amount || 0), 0);
 const inr = value => new Intl.NumberFormat("en-IN", {style:"currency",currency:"INR",maximumFractionDigits:0}).format(Number(value)||0);
 const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byId = id => document.getElementById(id);
 
-function render(){
-  const count=fundraiser.donations.length;
-  const percent=fundraiser.targetAmount ? Math.min(100,amountRaised/fundraiser.targetAmount*100):0;
-  document.getElementById("raised-amount").textContent=inr(amountRaised);
-  document.getElementById("progress-percent").textContent=Math.round(percent)+"% raised";
-  document.getElementById("remaining-amount").textContent=inr(Math.max(0,fundraiser.targetAmount-amountRaised))+" to go";
-  document.getElementById("progress-fill").style.width=percent+"%";
-  document.getElementById("progress-bar").setAttribute("aria-valuenow",String(Math.round(percent)));
-  document.getElementById("contrib-count").textContent=count;
-  document.getElementById("history-count").textContent=count;
-  document.getElementById("history-total").textContent=inr(amountRaised);
-  document.getElementById("history-subtitle").textContent=count+" contributions";
-  document.getElementById("donation-total").textContent=inr(amountRaised);
-  document.getElementById("total-spent").textContent=inr(fundraiser.totalSpent);
-  document.getElementById("balance-remaining").textContent=inr(amountRaised-fundraiser.totalSpent);
-  document.getElementById("last-updated").textContent=fundraiser.lastUpdated;
-  document.getElementById("donation-rows").innerHTML=fundraiser.donations.slice().reverse().map(d=>`<tr><td>${safe(d.donor||"Anonymous")}</td><td>${safe(d.date||"")}</td><td>${inr(d.amount)}</td></tr>`).join("");
+function render() {
+  const count = fundraiser.donations.length;
+  const percent = fundraiser.targetAmount ? Math.min(100, amountRaised / fundraiser.targetAmount * 100) : 0;
+  const set = (id, value) => { const el = byId(id); if (el) el.textContent = value; };
+
+  set("puppy-name-heading", fundraiser.puppyName);
+  set("hero-intro", fundraiser.intro);
+  set("story-text", fundraiser.story);
+  set("treatment-note", fundraiser.treatmentNote);
+  set("raised-amount", inr(amountRaised));
+  set("progress-percent", Math.round(percent) + "%");
+  set("target-amount", inr(fundraiser.targetAmount));
+  set("remaining-amount", inr(Math.max(0, fundraiser.targetAmount - amountRaised)) + " to go");
+  set("supporter-count", count + (count === 1 ? " contribution" : " contributions"));
+  set("deadline-label", "Urgent care needed");
+  set("total-received", inr(amountRaised));
+  set("total-spent", inr(fundraiser.totalSpent));
+  set("balance-remaining", inr(amountRaised - fundraiser.totalSpent));
+  set("last-updated", fundraiser.lastUpdated);
+  set("contrib-count", count);
+
+  const bar = byId("progress-bar");
+  if (bar) bar.setAttribute("aria-valuenow", String(Math.round(percent)));
+  const fill = byId("progress-fill");
+  if (fill) fill.style.width = percent + "%";
+
+  const feed = byId("donation-feed");
+  if (feed) {
+    const rows = fundraiser.donations.slice().reverse().map(d =>
+      "<tr><td>" + safe(d.donor || "Anonymous") + "</td><td>" + safe(d.date || "") +
+      "</td><td class='amount-cell'>" + inr(d.amount) + "</td></tr>"
+    ).join("");
+    feed.innerHTML = "<table><thead><tr><th>Contributor</th><th>Date</th><th class='amount-cell'>Amount</th></tr></thead><tbody>" +
+      rows + "</tbody><tfoot><tr><td colspan='2'>Total received</td><td class='amount-cell'>" +
+      inr(amountRaised) + "</td></tr></tfoot></table>";
+  }
+
+  const year = byId("footer-year");
+  if (year) year.textContent = " · " + new Date().getFullYear();
+  document.title = "Help Daisy Heal | Surgery Fundraiser";
 }
-function showPanel(name){
-  document.querySelectorAll(".tab").forEach(tab=>{
-    const active=tab.dataset.panel===name;
-    tab.classList.toggle("active",active);
-    tab.setAttribute("aria-selected",String(active));
-  });
-  document.querySelectorAll(".panel").forEach(panel=>{
-    const active=panel.id==="panel-"+name;
-    panel.hidden=!active;
-    panel.classList.toggle("active",active);
-  });
+
+function showToast(message) {
+  const toast = byId("toast");
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add("show");
+  window.setTimeout(() => toast.classList.remove("show"), 2000);
 }
-document.querySelectorAll(".tab").forEach(tab=>tab.addEventListener("click",()=>showPanel(tab.dataset.panel)));
-document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>showPanel(button.dataset.go)));
-document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
-  try{await navigator.clipboard.writeText(button.dataset.copy);showToast("UPI ID copied");}
-  catch{showToast("Copy not available — please copy the UPI ID manually");}
-}));
-function showToast(message){
-  const toast=document.getElementById("toast");
-  toast.textContent=message;toast.classList.add("show");
-  window.setTimeout(()=>toast.classList.remove("show"),2000);
+
+async function copyText(value) {
+  try {
+    await navigator.clipboard.writeText(value);
+    showToast("UPI ID copied");
+  } catch {
+    showToast("Copy unavailable — please copy the UPI ID manually");
+  }
 }
+
+const copyPrimary = byId("copy-upi");
+if (copyPrimary) copyPrimary.addEventListener("click", () => copyText(fundraiser.upiIds[0]));
+document.querySelectorAll(".copy-upi-2").forEach(button =>
+  button.addEventListener("click", () => copyText(button.dataset.upi || fundraiser.upiIds[1]))
+);
+
 render();
