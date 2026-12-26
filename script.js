@@ -184,3 +184,101 @@ async function loadVisitCount() {
   } catch { /* counter is optional */ }
 }
 loadVisitCount();
+
+/* ---- Gallery: tap to maximise, swipe/arrows, sheet-fed bills & PDFs ---- */
+const galleryItems = [];
+function driveId(url) {
+  const m = String(url || "").match(/\/file\/d\/([\w-]+)/) || String(url || "").match(/[?&]id=([\w-]+)/);
+  return m ? m[1] : null;
+}
+function addGalleryItem(item, tile) {
+  item.index = galleryItems.length;
+  galleryItems.push(item);
+  tile.addEventListener("click", () => openLightbox(item.index));
+}
+function initGallery() {
+  document.querySelectorAll(".photo-grid img").forEach(img => {
+    addGalleryItem({ type: "image", src: img.src, caption: img.dataset.caption || img.alt || "" }, img);
+  });
+}
+async function loadGalleryFromSheet() {
+  try {
+    const url = "https://docs.google.com/spreadsheets/d/" + fundraiser.paymentsSheetId +
+      "/gviz/tq?tqx=out:json&sheet=Gallery&headers=1&_=" + Date.now();
+    const response = await fetch(url);
+    if (!response.ok) return;
+    const text = await response.text();
+    const json = JSON.parse(text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1));
+    const grid = document.querySelector(".photo-grid");
+    (json.table.rows || []).forEach(row => {
+      const cells = row.c || [];
+      const link = cells[0] ? String(cells[0].v || "").trim() : "";
+      if (!link) return;
+      const caption = cells[1] ? String(cells[1].v || "").trim() : "";
+      const kind = (cells[2] ? String(cells[2].v || "") : "").toLowerCase();
+      const id = driveId(link);
+      const isPdf = kind.includes("pdf") || /\.pdf($|\?)/i.test(link);
+      let tile;
+      if (isPdf) {
+        tile = document.createElement("div");
+        tile.className = "doc-tile";
+        tile.innerHTML = '<span class="doc-icon">📄</span><span>' + safe(caption || "Document") + "</span>";
+        grid.appendChild(tile);
+        addGalleryItem({ type: "pdf", src: id ? "https://drive.google.com/file/d/" + id + "/preview" : link, caption }, tile);
+      } else {
+        tile = document.createElement("img");
+        tile.loading = "lazy";
+        tile.alt = caption;
+        tile.src = id ? "https://drive.google.com/thumbnail?id=" + id + "&sz=w800" : link;
+        grid.appendChild(tile);
+        addGalleryItem({ type: "image", src: id ? "https://drive.google.com/thumbnail?id=" + id + "&sz=w2000" : link, caption }, tile);
+      }
+    });
+  } catch { /* gallery sheet is optional */ }
+}
+let lbIndex = 0;
+function showLightboxItem() {
+  const item = galleryItems[lbIndex];
+  if (!item) return;
+  const stage = byId("lb-stage");
+  stage.innerHTML = item.type === "pdf"
+    ? '<iframe src="' + safe(item.src) + '" allow="autoplay"></iframe>'
+    : '<img src="' + safe(item.src) + '" alt="' + safe(item.caption) + '">';
+  byId("lb-caption").textContent = item.caption || "";
+  byId("lb-count").textContent = (lbIndex + 1) + " / " + galleryItems.length;
+}
+function openLightbox(i) {
+  lbIndex = i;
+  byId("lightbox").hidden = false;
+  document.body.style.overflow = "hidden";
+  showLightboxItem();
+}
+function closeLightbox() {
+  byId("lightbox").hidden = true;
+  byId("lb-stage").innerHTML = "";
+  document.body.style.overflow = "";
+}
+function stepLightbox(d) {
+  lbIndex = (lbIndex + d + galleryItems.length) % galleryItems.length;
+  showLightboxItem();
+}
+byId("lb-close").addEventListener("click", closeLightbox);
+byId("lb-prev").addEventListener("click", e => { e.stopPropagation(); stepLightbox(-1); });
+byId("lb-next").addEventListener("click", e => { e.stopPropagation(); stepLightbox(1); });
+byId("lightbox").addEventListener("click", e => { if (e.target.id === "lightbox" || e.target.id === "lb-stage") closeLightbox(); });
+document.addEventListener("keydown", e => {
+  if (byId("lightbox").hidden) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowLeft") stepLightbox(-1);
+  if (e.key === "ArrowRight") stepLightbox(1);
+});
+let touchX = null;
+byId("lightbox").addEventListener("touchstart", e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+byId("lightbox").addEventListener("touchend", e => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 45) stepLightbox(dx < 0 ? 1 : -1);
+  touchX = null;
+}, { passive: true });
+initGallery();
+loadGalleryFromSheet();
