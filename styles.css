@@ -151,3 +151,14 @@ footer{flex:0 0 auto;text-align:center;font-size:.8rem;color:var(--muted);paddin
 .lb-next{right:10px;top:50%;transform:translateY(-50%)}
 .lb-meta{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff7ec;font-size:.85rem;display:flex;flex-direction:column;gap:2px;padding:0 60px}
 #lb-count{opacity:.65;font-size:.75rem}
+
+/* Desktop middle-column fix: stop flex squeeze */
+@media (min-width:1025px){
+  .middle{gap:12px;overflow-y:auto;padding-right:2px}
+  .progress-card,.live-card,.finance-card,.photos-card{flex:0 0 auto}
+  .live-updates{max-height:150px}
+  .photo-grid{grid-template-columns:repeat(5,1fr);gap:6px}
+  .photo-grid img{height:68px}
+  .photo-grid .doc-tile{height:68px}
+  .finance-grid span{white-space:nowrap;font-size:.66rem}
+}
