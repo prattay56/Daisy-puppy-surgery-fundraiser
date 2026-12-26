@@ -3,7 +3,7 @@
 const fundraiser = {
   puppyName: "Daisy",
   targetAmount: 30000,
-  totalSpent: 0,
+  totalSpent: 5000,
   upiIds: ["7019920800@ptyes", "8768244559@ybl"],
   lastUpdated: "25 Dec 2026",
   paymentsSheetId: "1Md6_q0-pShLJZPcJfCJWqQ-k1vgielmzNGlKpO8Fmf8",
@@ -36,6 +36,8 @@ const fundraiser = {
 };
 
 let donations = fundraiser.donations;
+let totalSpent = fundraiser.totalSpent;
+let expenses = [{ date: "26 Dec 2026", item: "Surgery slot booking for Monday (28 Dec)", amount: 5000 }];
 const inr = value => new Intl.NumberFormat("en-IN", {style:"currency",currency:"INR",maximumFractionDigits:0}).format(Number(value)||0);
 const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const maskName = name => { const parts = String(name || "Anonymous").trim().split(/\s+/); if (parts.length < 2) return parts[0] || "Anonymous"; return parts.map((p, i) => i === parts.length - 1 || p.includes("*") ? p : (p.length > 2 ? p[0] + "*".repeat(p.length - 2) + p[p.length - 1] : p[0] + "*")).join(" "); };
@@ -58,8 +60,8 @@ function render() {
   set("supporter-count", count + (count === 1 ? " contribution" : " contributions"));
   set("deadline-label", "Urgent care needed");
   set("total-received", inr(amountRaised));
-  set("total-spent", inr(fundraiser.totalSpent));
-  set("balance-remaining", inr(amountRaised - fundraiser.totalSpent));
+  set("total-spent", inr(totalSpent));
+  set("balance-remaining", inr(amountRaised - totalSpent));
   set("last-updated", fundraiser.lastUpdated);
   set("contrib-count", count);
 
@@ -77,6 +79,15 @@ function render() {
     feed.innerHTML = "<table><thead><tr><th>Contributor</th><th>Date</th><th class='amount-cell'>Amount</th></tr></thead><tbody>" +
       rows + "</tbody><tfoot><tr><td colspan='2'>Total received</td><td class='amount-cell'>" +
       inr(amountRaised) + "</td></tr></tfoot></table>";
+  }
+
+  const expBox = byId("updates-list");
+  if (expBox) {
+    expBox.innerHTML = expenses.length
+      ? "<ul class='expense-list'>" + expenses.slice().reverse().map(e =>
+          "<li><span>" + safe(e.item) + " <span class='muted'>· " + safe(e.date) + "</span></span><strong>" + inr(e.amount) + "</strong></li>"
+        ).join("") + "</ul>"
+      : "";
   }
 
   const year = byId("footer-year");
@@ -282,3 +293,28 @@ byId("lightbox").addEventListener("touchend", e => {
 }, { passive: true });
 initGallery();
 loadGalleryFromSheet();
+
+async function loadExpensesFromSheet() {
+  try {
+    const url = "https://docs.google.com/spreadsheets/d/" + fundraiser.paymentsSheetId +
+      "/gviz/tq?tqx=out:json&sheet=Expenses&headers=1&_=" + Date.now();
+    const response = await fetch(url);
+    if (!response.ok) return;
+    const text = await response.text();
+    const json = JSON.parse(text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1));
+    const rows = (json.table.rows || []).map(row => {
+      const cells = row.c || [];
+      return {
+        date: cells[0] ? String(cells[0].f || cells[0].v || "") : "",
+        item: cells[1] ? String(cells[1].v || "").trim() : "",
+        amount: cells[2] ? Number(cells[2].v || 0) : 0
+      };
+    }).filter(e => e.item && e.amount > 0);
+    if (rows.length) {
+      expenses = rows;
+      totalSpent = rows.reduce((sum, e) => sum + e.amount, 0);
+      render();
+    }
+  } catch { /* Keep fallback expense. */ }
+}
+loadExpensesFromSheet();
