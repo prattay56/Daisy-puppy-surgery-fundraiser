@@ -5,13 +5,14 @@ const fundraiser = {
   targetAmount: 30000,
   totalSpent: 5000,
   upiIds: ["7019920800@ptyes", "8768244559@ybl"],
-  lastUpdated: "25 Dec 2026",
+  lastUpdated: "27 Dec 2026",
   paymentsSheetId: "1Md6_q0-pShLJZPcJfCJWqQ-k1vgielmzNGlKpO8Fmf8",
   intro: "Daisy is a brave 7-month-old stray puppy girl from Wakad, Pune. She survived a horrific accident where a vehicle ran over her, and now she needs urgent surgery and treatment to save her life.",
-  story: "The accident caused severe injuries to her leg and lower body. She has a hematoma and herniation and is currently unable to urinate — her urinary bladder is at risk of rupturing. Despite everything, Daisy is fighting: she is stable and doing better, but she can't make it through this final step without our help. We are raising funds for her surgery and treatment. Please contribute and give Daisy a chance at a pain-free life — no amount is too small, and even a share can help her reach the care she needs.",
-  treatmentNote: "Surgery goal: ₹30,000. Daisy is under care at PET AID Small Animal Clinic, Pune. Procedure breakdown and paid bills will be added when confirmed.",
+  story: "The accident caused severe injuries to her leg and lower body. She has a hematoma and herniation and was unable to urinate, putting her urinary bladder at risk of rupturing. Thank you, everyone — because of your kindness, Daisy's ₹30,000 surgery goal has been reached. 🙏 Her surgery is still pending tomorrow (Monday 28 Dec), so nothing is sure yet. Please keep her in your prayers, and follow her updates, contributions and expenses right here. 🐾❤️",
+  treatmentNote: "Goal reached 🎉 Surgery is planned for Monday 28 Dec at PET AID Small Animal Clinic, Pune. Bills and expenses will be added here as treatment progresses.",
   updates: [
-    { date: "25 Dec 2026, 11:29 PM", status: "Stable", text: "The doctor has drained Daisy's urine, which has reduced the risk of her bladder rupturing. She is stable now. Surgery to reposition her organs is planned for Monday (28 Dec). We'll keep you posted. 🙏🐾" }
+    { date: "25 Dec 2026, 11:29 PM", status: "Stable", text: "The doctor has drained Daisy's urine, which has reduced the risk of her bladder rupturing. She is stable now. Surgery to reposition her organs is planned for Monday (28 Dec). We'll keep you posted. 🙏🐾" },
+    { date: "27 Dec 2026", status: "Goal reached", text: "Thank you, everyone! 🎉 Daisy's ₹30,000 surgery goal has been reached because of you. Her surgery is still pending tomorrow (Mon 28 Dec), so please keep her in your prayers. We'll keep updating contributions and expenses here. 🙏🐾❤️" }
   ],
   donations: [
     { donor: "B*****a Hrangkhawl", amount: 500, date: "24 Dec 2026, 10:49 PM" },
@@ -27,11 +28,27 @@ const fundraiser = {
     { donor: "T*******i Dhar", amount: 1000, date: "25 Dec 2026, 8:32 AM" },
     { donor: "S*******u Chaudhuri", amount: 2000, date: "25 Dec 2026, 9:54 AM" },
     { donor: "M****a R******d Sharma", amount: 1000, date: "25 Dec 2026, 10:36 AM" },
-    { donor: "A**n Das", amount: 2000, date: "25 Dec 2026, 11:41 AM" },
+    { donor: "S*******p Guha", amount: 2000, date: "25 Dec 2026, 11:41 AM" },
     { donor: "S*******i Ghosh", amount: 500, date: "25 Dec 2026, 11:59 AM" },
     { donor: "O****n M****h Rawat", amount: 1280, date: "25 Dec 2026, 12:47 PM" },
     { donor: "B****a Jain", amount: 1000, date: "25 Dec 2026, 1:40 PM" },
-    { donor: "D****k S***l Zope", amount: 1000, date: "25 Dec 2026, 2:57 PM" }
+    { donor: "D****k S***l Zope", amount: 1000, date: "25 Dec 2026, 2:57 PM" },
+    { donor: "B******t Ghosh", amount: 501, date: "25 Dec 2026, 4:53 PM" },
+    { donor: "S******r Bhosale", amount: 1000, date: "25 Dec 2026, 5:49 PM" },
+    { donor: "S****k Chakraborty", amount: 400, date: "25 Dec 2026, 11:54 PM" },
+    { donor: "M****k Chowdhury", amount: 500, date: "26 Dec 2026, 12:57 AM" },
+    { donor: "B******n Mohanta", amount: 500, date: "26 Dec 2026, 9:59 AM" },
+    { donor: "R****h Jain", amount: 100, date: "26 Dec 2026, 4:02 PM" },
+    { donor: "K*****j A**n Mokhare", amount: 10, date: "26 Dec 2026, 5:08 PM" },
+    { donor: "L******r T*e Boutique", amount: 1000, date: "26 Dec 2026, 7:01 PM" },
+    { donor: "M****a Sharma", amount: 500, date: "26 Dec 2026, 10:54 PM" },
+    { donor: "S**a Sah", amount: 50, date: "26 Dec 2026, 8:48 PM" },
+    { donor: "A*****i Khanna", amount: 200, date: "27 Dec 2026, 12:53 AM" },
+    { donor: "S***m R****h Bramhane", amount: 11, date: "27 Dec 2026, 1:16 AM" },
+    { donor: "A****y Khanna", amount: 3100, date: "27 Dec 2026, 1:54 AM" },
+    { donor: "I****a R****s Subramanian", amount: 1000, date: "27 Dec 2026, 2:53 AM" },
+    { donor: "V***y Sharma", amount: 2000, date: "27 Dec 2026, 4:09 AM" },
+    { donor: "S*****m Shabnam", amount: 100, date: "27 Dec 2026, 8:22 AM" }
   ]
 };
 
@@ -46,7 +63,8 @@ const byId = id => document.getElementById(id);
 function render() {
   const amountRaised = donations.reduce((sum, item) => sum + Number(item.amount || 0), 0);
   const count = donations.length;
-  const percent = fundraiser.targetAmount ? Math.min(100, amountRaised / fundraiser.targetAmount * 100) : 0;
+  const rawPercent = fundraiser.targetAmount ? amountRaised / fundraiser.targetAmount * 100 : 0;
+  const percent = Math.min(100, rawPercent);
   const set = (id, value) => { const el = byId(id); if (el) el.textContent = value; };
 
   set("puppy-name-heading", fundraiser.puppyName);
@@ -54,11 +72,11 @@ function render() {
   set("story-text", fundraiser.story);
   set("treatment-note", fundraiser.treatmentNote);
   set("raised-amount", inr(amountRaised));
-  set("progress-percent", Math.round(percent) + "%");
+  set("progress-percent", Math.round(rawPercent) + "%");
   set("target-amount", inr(fundraiser.targetAmount));
-  set("remaining-amount", inr(Math.max(0, fundraiser.targetAmount - amountRaised)) + " to go");
+  set("remaining-amount", amountRaised >= fundraiser.targetAmount ? "goal reached 🎉 thank you!" : inr(fundraiser.targetAmount - amountRaised) + " to go");
   set("supporter-count", count + (count === 1 ? " contribution" : " contributions"));
-  set("deadline-label", "Urgent care needed");
+  set("deadline-label", "Surgery Mon 28 Dec");
   set("total-received", inr(amountRaised));
   set("total-spent", inr(totalSpent));
   set("balance-remaining", inr(amountRaised - totalSpent));
@@ -318,3 +336,54 @@ async function loadExpensesFromSheet() {
   } catch { /* Keep fallback expense. */ }
 }
 loadExpensesFromSheet();
+
+
+/* ---- Goal-reached confetti: burst on every page open ---- */
+function launchConfetti() {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const canvas = document.createElement("canvas");
+  canvas.id = "confetti-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function resize() { canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  resize();
+  const colors = ["#e4572e", "#f2a03d", "#2e933c", "#ffd166", "#ef476f", "#118ab2", "#9b5de5"];
+  const pieces = Array.from({ length: 160 }, () => ({
+    x: Math.random() * innerWidth,
+    y: -30 - Math.random() * innerHeight * 0.45,
+    w: 6 + Math.random() * 7,
+    h: 8 + Math.random() * 9,
+    vy: 2.2 + Math.random() * 3.2,
+    vx: -1.4 + Math.random() * 2.8,
+    rot: Math.random() * Math.PI,
+    vr: -0.12 + Math.random() * 0.24,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    circle: Math.random() < 0.3
+  }));
+  const start = performance.now();
+  const duration = 4200;
+  function frame(now) {
+    const t = now - start;
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of pieces) {
+      p.x += p.vx + Math.sin((t / 320) + p.rot) * 0.9;
+      p.y += p.vy;
+      p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = t > duration - 900 ? Math.max(0, (duration - t) / 900) : 1;
+      ctx.fillStyle = p.color;
+      if (p.circle) { ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2); ctx.fill(); }
+      else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    if (t < duration) requestAnimationFrame(frame);
+    else canvas.remove();
+  }
+  requestAnimationFrame(frame);
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(launchConfetti, 250));
+else setTimeout(launchConfetti, 250);
