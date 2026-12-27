@@ -340,7 +340,6 @@ loadExpensesFromSheet();
 
 /* ---- Goal-reached confetti: burst on every page open ---- */
 function launchConfetti() {
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const canvas = document.createElement("canvas");
   canvas.id = "confetti-canvas";
   canvas.setAttribute("aria-hidden", "true");
@@ -350,11 +349,11 @@ function launchConfetti() {
   function resize() { canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   resize();
   const colors = ["#e4572e", "#f2a03d", "#2e933c", "#ffd166", "#ef476f", "#118ab2", "#9b5de5"];
-  const pieces = Array.from({ length: 160 }, () => ({
+  const pieces = Array.from({ length: Math.min(340, Math.max(180, Math.round(innerWidth / 5))) }, () => ({
     x: Math.random() * innerWidth,
-    y: -30 - Math.random() * innerHeight * 0.45,
-    w: 6 + Math.random() * 7,
-    h: 8 + Math.random() * 9,
+    y: -30 - Math.random() * innerHeight * 0.25,
+    w: 7 + Math.random() * 8,
+    h: 9 + Math.random() * 10,
     vy: 2.2 + Math.random() * 3.2,
     vx: -1.4 + Math.random() * 2.8,
     rot: Math.random() * Math.PI,
@@ -363,7 +362,7 @@ function launchConfetti() {
     circle: Math.random() < 0.3
   }));
   const start = performance.now();
-  const duration = 4200;
+  const duration = 6500;
   function frame(now) {
     const t = now - start;
     ctx.clearRect(0, 0, innerWidth, innerHeight);
