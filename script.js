@@ -5,11 +5,11 @@ const fundraiser = {
   targetAmount: 30000,
   totalSpent: 5000,
   upiIds: ["7019920800@ptyes", "8768244559@ybl"],
-  lastUpdated: "27 Dec 2026",
+  lastUpdated: "28 Dec 2026",
   paymentsSheetId: "1Md6_q0-pShLJZPcJfCJWqQ-k1vgielmzNGlKpO8Fmf8",
   intro: "Daisy is a brave 7-month-old stray puppy girl from Wakad, Pune. She survived a horrific accident where a vehicle ran over her, and now she needs urgent surgery and treatment to save her life.",
-  story: "The accident caused severe injuries to her leg and lower body. She has a hematoma and herniation and was unable to urinate, putting her urinary bladder at risk of rupturing. Thank you, everyone — because of your kindness, Daisy's ₹30,000 surgery goal has been reached. 🙏 Her surgery is still pending tomorrow (Monday 28 Dec), so nothing is sure yet. Please keep her in your prayers, and follow her updates, contributions and expenses right here. 🐾❤️",
-  treatmentNote: "Goal reached 🎉 Surgery is planned for Monday 28 Dec at PET AID Small Animal Clinic, Pune. Bills and expenses will be added here as treatment progresses.",
+  story: "The accident caused severe injuries to her leg and lower body. She has a hematoma and herniation and was unable to urinate, putting her urinary bladder at risk of rupturing. Thank you, everyone — because of your kindness, Daisy reached her ₹30,000 goal. 🙏 She is now admitted and prepped for surgery today (Monday 28 Dec), breathing heavily and scared, so doctors are doing an extra chest X-ray. Surgery and post-surgery costs may exceed the funds we have, so please donate as much as you can, share her story, and keep her in your prayers. Follow her updates, contributions and expenses right here. 🐾❤️",
+  treatmentNote: "Surgery today at PET AID Small Animal Clinic, Pune. Daisy is admitted and prepped; an extra chest X-ray is being done as she is breathing heavily. Bills and expenses will be added here as treatment progresses.",
   updates: [
     { date: "25 Dec 2026, 11:29 PM", status: "Stable", text: "The doctor has drained Daisy's urine, which has reduced the risk of her bladder rupturing. She is stable now. Surgery to reposition her organs is planned for Monday (28 Dec). We'll keep you posted. 🙏🐾" },
     { date: "27 Dec 2026", status: "Goal reached", text: "Thank you, everyone! 🎉 Daisy's ₹30,000 surgery goal has been reached because of you. Her surgery is still pending tomorrow (Mon 28 Dec), so please keep her in your prayers. We'll keep updating contributions and expenses here. 🙏🐾❤️" }
@@ -74,7 +74,7 @@ function render() {
   set("raised-amount", inr(amountRaised));
   set("progress-percent", Math.round(rawPercent) + "%");
   set("target-amount", inr(fundraiser.targetAmount));
-  set("remaining-amount", amountRaised >= fundraiser.targetAmount ? "goal reached 🎉 thank you!" : inr(fundraiser.targetAmount - amountRaised) + " to go");
+  set("remaining-amount", amountRaised >= fundraiser.targetAmount ? "goal reached — thank you! More help still needed 🙏" : inr(fundraiser.targetAmount - amountRaised) + " to go");
   set("supporter-count", count + (count === 1 ? " contribution" : " contributions"));
   set("deadline-label", "Surgery Mon 28 Dec");
   set("total-received", inr(amountRaised));
@@ -336,53 +336,3 @@ async function loadExpensesFromSheet() {
   } catch { /* Keep fallback expense. */ }
 }
 loadExpensesFromSheet();
-
-
-/* ---- Goal-reached confetti: burst on every page open ---- */
-function launchConfetti() {
-  const canvas = document.createElement("canvas");
-  canvas.id = "confetti-canvas";
-  canvas.setAttribute("aria-hidden", "true");
-  document.body.appendChild(canvas);
-  const ctx = canvas.getContext("2d");
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  function resize() { canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-  resize();
-  const colors = ["#e4572e", "#f2a03d", "#2e933c", "#ffd166", "#ef476f", "#118ab2", "#9b5de5"];
-  const pieces = Array.from({ length: Math.min(340, Math.max(180, Math.round(innerWidth / 5))) }, () => ({
-    x: Math.random() * innerWidth,
-    y: -30 - Math.random() * innerHeight * 0.25,
-    w: 7 + Math.random() * 8,
-    h: 9 + Math.random() * 10,
-    vy: 2.2 + Math.random() * 3.2,
-    vx: -1.4 + Math.random() * 2.8,
-    rot: Math.random() * Math.PI,
-    vr: -0.12 + Math.random() * 0.24,
-    color: colors[Math.floor(Math.random() * colors.length)],
-    circle: Math.random() < 0.3
-  }));
-  const start = performance.now();
-  const duration = 6500;
-  function frame(now) {
-    const t = now - start;
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    for (const p of pieces) {
-      p.x += p.vx + Math.sin((t / 320) + p.rot) * 0.9;
-      p.y += p.vy;
-      p.rot += p.vr;
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.globalAlpha = t > duration - 900 ? Math.max(0, (duration - t) / 900) : 1;
-      ctx.fillStyle = p.color;
-      if (p.circle) { ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2); ctx.fill(); }
-      else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-      ctx.restore();
-    }
-    if (t < duration) requestAnimationFrame(frame);
-    else canvas.remove();
-  }
-  requestAnimationFrame(frame);
-}
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(launchConfetti, 250));
-else setTimeout(launchConfetti, 250);
