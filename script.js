@@ -8,11 +8,11 @@ const fundraiser = {
   lastUpdated: "28 Dec 2026",
   paymentsSheetId: "1Md6_q0-pShLJZPcJfCJWqQ-k1vgielmzNGlKpO8Fmf8",
   intro: "Daisy is a brave 7-month-old stray puppy girl from Wakad, Pune. She survived a horrific accident where a vehicle ran over her, and now she needs urgent surgery and treatment to save her life.",
-  story: "The accident caused severe injuries to her leg and lower body. She has a hematoma and herniation and was unable to urinate, putting her urinary bladder at risk of rupturing. Thank you, everyone — because of your kindness, Daisy reached her ₹30,000 goal. 🙏 She is now admitted and prepped for surgery today (Monday 28 Dec), breathing heavily and scared, so doctors are doing an extra chest X-ray. Surgery and post-surgery costs may exceed the funds we have, so please donate as much as you can, share her story, and keep her in your prayers. Follow her updates, contributions and expenses right here. 🐾❤️",
+  story: "The accident caused severe injuries to her leg and lower body. She has a hematoma and herniation and was unable to urinate, putting her urinary bladder at risk of rupturing. Thank you, everyone — because of your kindness, Daisy reached her goal. 🙏 She is now admitted and waiting for her surgery today (Monday 28 Dec), breathing heavily and scared, so doctors are doing an extra chest X-ray. Surgery and post-surgery costs may exceed the funds we have, so please donate as much as you can, share her story, and keep her in your prayers. Follow her updates, contributions and expenses right here. 🐾❤️",
   treatmentNote: "Surgery today at PET AID Small Animal Clinic, Pune. Daisy is admitted and prepped; an extra chest X-ray is being done as she is breathing heavily. Bills and expenses will be added here as treatment progresses.",
   updates: [
     { date: "25 Dec 2026, 11:29 PM", status: "Stable", text: "The doctor has drained Daisy's urine, which has reduced the risk of her bladder rupturing. She is stable now. Surgery to reposition her organs is planned for Monday (28 Dec). We'll keep you posted. 🙏🐾" },
-    { date: "27 Dec 2026", status: "Goal reached", text: "Thank you, everyone! 🎉 Daisy's ₹30,000 surgery goal has been reached because of you. Her surgery is still pending tomorrow (Mon 28 Dec), so please keep her in your prayers. We'll keep updating contributions and expenses here. 🙏🐾❤️" }
+    { date: "27 Dec 2026", status: "Goal reached", text: "Thank you, everyone! 🎉 Daisy's surgery goal has been reached because of you. Her surgery is still pending tomorrow (Mon 28 Dec), so please keep her in your prayers. We'll keep updating contributions and expenses here. 🙏🐾❤️" }
   ],
   donations: [
     { donor: "B*****a Hrangkhawl", amount: 500, date: "24 Dec 2026, 10:49 PM" },
