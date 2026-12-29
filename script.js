@@ -5,14 +5,16 @@ const fundraiser = {
   targetAmount: 30000,
   totalSpent: 5000,
   upiIds: ["7019920800@ptyes", "8768244559@ybl"],
-  lastUpdated: "28 Dec 2026",
+  lastUpdated: "29 Dec 2026",
   paymentsSheetId: "1Md6_q0-pShLJZPcJfCJWqQ-k1vgielmzNGlKpO8Fmf8",
-  intro: "Daisy is a brave 7-month-old stray puppy girl from Wakad, Pune. She survived a horrific accident where a vehicle ran over her, and now she needs urgent surgery and treatment to save her life.",
-  story: "The accident caused severe injuries to her leg and lower body. She has a hematoma and herniation and was unable to urinate, putting her urinary bladder at risk of rupturing. Thank you, everyone — because of your kindness, Daisy reached her goal. 🙏 She is now admitted and waiting for her surgery today (Monday 28 Dec), breathing heavily and scared, so doctors are doing an extra chest X-ray. Surgery and post-surgery costs may exceed the funds we have, so please donate as much as you can, share her story, and keep her in your prayers. Follow her updates, contributions and expenses right here. 🐾❤️",
-  treatmentNote: "Surgery today at PET AID Small Animal Clinic, Pune. Daisy is admitted and prepped; an extra chest X-ray is being done as she is breathing heavily. Bills and expenses will be added here as treatment progresses.",
+  intro: "Daisy is a brave 7-month-old stray puppy girl from Wakad, Pune. She survived a horrific accident where a vehicle ran over her — and thanks to all of you, she made it through her surgery.",
+  story: "The accident caused severe injuries to her leg and lower body, with herniation that left her unable to urinate. Because of your kindness, Daisy reached her goal and her surgery at PET AID was successful. 🙏❤️ There will be a few follow-ups ahead, but overall everything looks good, and our little fighter is resting and healing. Thank you to my friends, my colleagues, and everyone who contributed, shared and prayed for her. Follow her recovery, contributions and expenses right here. 🐾",
+  treatmentNote: "Surgery successful at PET AID Small Animal Clinic, Pune. A few follow-ups ahead; overall Daisy is doing well. Bills and expenses will be added here as her recovery progresses.",
   updates: [
     { date: "25 Dec 2026, 11:29 PM", status: "Stable", text: "The doctor has drained Daisy's urine, which has reduced the risk of her bladder rupturing. She is stable now. Surgery to reposition her organs is planned for Monday (28 Dec). We'll keep you posted. 🙏🐾" },
-    { date: "27 Dec 2026", status: "Goal reached", text: "Thank you, everyone! 🎉 Daisy's surgery goal has been reached because of you. Her surgery is still pending tomorrow (Mon 28 Dec), so please keep her in your prayers. We'll keep updating contributions and expenses here. 🙏🐾❤️" }
+    { date: "27 Dec 2026", status: "Goal reached", text: "Thank you, everyone! 🎉 Daisy's surgery goal has been reached because of you. Her surgery is still pending tomorrow (Mon 28 Dec), so please keep her in your prayers. We'll keep updating contributions and expenses here. 🙏🐾❤️" },
+    { date: "28 Dec 2026, 2:11 PM", status: "Surgery done", text: "Daisy's surgery is done and it went fine. 🙏 She is resting now and we are monitoring her for now. Thank you, everyone, for your prayers, contributions and shares. We will keep updating here. 🐾" },
+    { date: "29 Dec 2026", status: "Surgery successful ❤️", text: "Daisy's surgery was successful! ❤️ Thank you to my friends, my colleagues, and every single person who contributed, shared her story and kept her in their prayers — because of all of you, Daisy made it through. There will be a few follow-ups ahead, but overall everything looks good, and our little fighter is resting and healing. Watch our thank-you reel: https://www.instagram.com/reel/DhhK4uEOD9n/ 🙏🐾" }
   ],
   donations: [
     { donor: "B*****a Hrangkhawl", amount: 500, date: "24 Dec 2026, 10:49 PM" },
@@ -74,9 +76,9 @@ function render() {
   set("raised-amount", inr(amountRaised));
   set("progress-percent", Math.round(rawPercent) + "%");
   set("target-amount", inr(fundraiser.targetAmount));
-  set("remaining-amount", amountRaised >= fundraiser.targetAmount ? "goal reached — thank you! More help still needed 🙏" : inr(fundraiser.targetAmount - amountRaised) + " to go");
+  set("remaining-amount", amountRaised >= fundraiser.targetAmount ? "goal reached — thank you, everyone! ❤️" : inr(fundraiser.targetAmount - amountRaised) + " to go");
   set("supporter-count", count + (count === 1 ? " contribution" : " contributions"));
-  set("deadline-label", "Surgery Mon 28 Dec");
+  set("deadline-label", "Surgery successful ❤️");
   set("total-received", inr(amountRaised));
   set("total-spent", inr(totalSpent));
   set("balance-remaining", inr(amountRaised - totalSpent));
@@ -336,3 +338,36 @@ async function loadExpensesFromSheet() {
   } catch { /* Keep fallback expense. */ }
 }
 loadExpensesFromSheet();
+
+/* ---- Gentle thank-you confetti (surgery successful) ---- */
+(function celebrate() {
+  try {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const canvas = document.createElement("canvas");
+    canvas.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:9999";
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext("2d");
+    const colors = ["#2e9e5b", "#f2b705", "#e4572e", "#4aa3df", "#ef7aa0"];
+    const count = Math.max(60, Math.min(220, Math.round(window.innerWidth * window.innerHeight / 9000)));
+    const pieces = Array.from({ length: count }, () => ({
+      x: Math.random() * canvas.width, y: -20 - Math.random() * canvas.height * 0.5,
+      w: 5 + Math.random() * 6, h: 8 + Math.random() * 8,
+      vy: 1.6 + Math.random() * 2.2, vx: -0.8 + Math.random() * 1.6,
+      rot: Math.random() * Math.PI, vr: -0.08 + Math.random() * 0.16,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    }));
+    const start = performance.now(), duration = 3800;
+    (function frame(now) {
+      const t = now - start;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.globalAlpha = t > duration - 900 ? Math.max(0, (duration - t) / 900) : 1;
+      pieces.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+      });
+      if (t < duration) requestAnimationFrame(frame); else canvas.remove();
+    })(start);
+  } catch { /* celebration is optional */ }
+})();
